@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <b id="quizTitle">Neidtje Quiz</b>
+      </div>
+
+      <div class="pill">
+        <span class="mini">Sound</span>
+        <button class="btn" id="soundBtn" aria-label="Toggle sound">🔊 Aan</button>
+        <button class="btn" id="restartBtn" title="Opnieuw beginnen">↻ Restart</button>
+      </div>
+    </header>
+
+    <main class="card" id="card">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+
+      <div class="content">
+        <div class="meta">
+          <div><span id="qIndex">Vraag 1</span> • <span id="qCount">0</span></div>
+          <div>Score: <b id="score">0</b></div>
+        </div>
+
+        <h1 class="q" id="question">...</h1>
+
+        <section class="answers" id="answers"></section>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="bottom">
+          <div class="muted" id="tip">Tip: Neidtse is de beste 🙂</div>
+          <button class="btn primary" id="nextBtn" disabled>Volgende →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confetti layer -->
+  <div class="confetti" id="confetti"></div>
+
+  <!-- Result modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="resultTitle">Klaar! 🎉</h2>
+      <p id="resultText"></p>
+
+      <div class="stats">
+        <div class="stat"><span class="mini">Score</span><b id="finalScore">0</b></div>
+        <div class="stat"><span class="mini">Goed</span><b id="finalCorrect">0</b></div>
+        <div class="stat"><span class="mini">Totaal</span><b id="finalTotal">0</b></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="closeBtn">Sluiten</button>
+        <button class="btn primary" id="playAgainBtn">Hier drukken voor gezel opnieuw</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
